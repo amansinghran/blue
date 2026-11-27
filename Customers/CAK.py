@@ -141,8 +141,8 @@ def generate_tei_output(df_customer, query_file):
     df_sick = df_customer[df_customer["Action"].str.lower() == "sick"].reset_index(drop=True)
 
     df_customer = df_customer[
-                ~df_customer["Action"].astype(str).str.strip().str.lower().isin(["sick", "lunch"])
-                ].reset_index(drop=True)
+            ~df_customer["Action"].astype(str).str.contains("sick|lunch", case=False, na=False)
+            ].reset_index(drop=True).copy()
     df_query = pd.read_excel(query_file, header=1, dtype=str)
 
     df_customer['Employee ID'] = df_customer['Employee ID'].astype(str).str.split('.').str[0].str.strip()
