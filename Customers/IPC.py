@@ -4,7 +4,7 @@ def IPC(uploaded_file):
     
     required_columns = ["Badge", "Firstname", "Lastname", "InPunchTime", "OutPunchTime", "EarnHours"]
     
-    df = pd.read_excel(uploaded_file, usecols=required_columns)
+    df = pd.read_excel(uploaded_file, usecols=required_columns, dtype={"Badge": str})
     df = df.rename(columns={"Badge": "Employee ID", "EarnHours": "Hours"})
     
     df["Employee Name"] = df["Lastname"].astype(str).str.strip() + ", " + df["Firstname"].astype(str).str.strip()
